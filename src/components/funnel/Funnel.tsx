@@ -22,10 +22,18 @@ import {
   type Step,
 } from "@/lib/catalog";
 import { recordView, saveApplication } from "@/lib/funnel.functions";
+import { metaContext } from "@/lib/meta-pixel";
 
 const DRAFT = "valen_application";
 const SEQUENCE = "valen_view_sequence";
 const METRICS = "valen_metrics";
+const currentChoice = () => {
+  try {
+    return localStorage.getItem(METRICS);
+  } catch {
+    return null;
+  }
+};
 
 const paths: Record<IconName, string> = {
   user: "M19 21v-2a7 7 0 0 0-14 0v2 M15 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0",
@@ -244,17 +252,19 @@ export function Funnel() {
     setError("Salvando…");
     try {
       const result = await Promise.race([
-        save({ data: { id, key, stage: at, data: { ...data } } }),
+        save({
+          data: { id, key, stage: at, data: { ...data }, meta: metaContext(currentChoice()) },
+        }),
         new Promise<never>((_, reject) => setTimeout(() => reject(new Error("timeout")), 20000)),
       ]);
       if (!result.ok || (next === "done" && result.status !== "concluída"))
         throw new Error(result.message);
       if (at === "start") {
         track("application_start");
-        track("contact_captured");
+        track("contact_captured", { event_id: `${id}.lead` });
       }
       track("step_completed");
-      if (next === "done") track("application_completed");
+      if (next === "done") track("application_completed", { event_id: `${id}.complete` });
       go(next);
     } catch {
       setError("Não conseguimos salvar suas respostas. Verifique a conexão e tente novamente.");
@@ -398,7 +408,8 @@ export function Funnel() {
           <div className="privacyline">
             <Icon name="lock" />
             <span>
-              Usamos seus dados para avaliar o projeto e entrar em contato.{" "}
+              Usamos seus dados para avaliar o projeto, entrar em contato e, de forma criptografada, medir
+              nossos anúncios na Meta.{" "}
               <button type="button" className="link" onClick={() => openModal("privacy")}>
                 Política de privacidade
               </button>

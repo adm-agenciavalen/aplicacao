@@ -127,3 +127,14 @@
 .valen-crm .pageactions button:disabled{opacity:.65}
 .valen-crm .pagepreview{margin-top:10px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:oklch(0.2487 0.0246 158.93)}
 .valen-crm .pagepreview iframe{width:100%;height:100%;border:0;display:block}
+.valen-crm .utmtools{display:flex;gap:14px;margin-top:12px}
+.valen-crm .utmtools label{min-width:220px}
+.valen-crm .insight{margin-top:12px;padding:10px 14px;border-radius:10px;background:oklch(0.9410 0.0233 131.15);font-size:.9rem}
+.valen-crm .insight.warn{background:oklch(0.9600 0.0400 85)}
+.valen-crm .insight code{display:block;margin-top:6px;font-size:.78rem;word-break:break-all;user-select:all}
+.valen-crm .utmsheet th small{display:block;font-weight:400;font-size:.72rem;opacity:.75}
+.valen-crm .utmsheet tbody th, .valen-crm .utmsheet tfoot th{max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.valen-crm .utmsheet td.share{background:linear-gradient(90deg,oklch(0.9000 0.0450 140) var(--share),transparent var(--share));white-space:nowrap}
+.valen-crm .utmsheet td small{opacity:.7;font-size:.75rem}
+.valen-crm .utmsheet tr.total{font-weight:700;border-top:2px solid oklch(0.8269 0.0268 141.75)}
+.valen-crm #utm .note{font-size:.8rem;opacity:.8;margin-top:8px}

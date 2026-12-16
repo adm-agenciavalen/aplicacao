@@ -45,7 +45,11 @@ function Privacy() {
         </p>
         <p>
           Registramos também data, etapa, origem e parâmetros de campanha presentes no link. Usamos
-          esses dados para acompanhar os pedidos e entender como chegam até a agência. Evite inserir
+          esses dados para acompanhar os pedidos e entender como chegam até a agência. Ao enviar o contato
+          e ao concluir a aplicação, informamos esses marcos à Meta (Facebook e Instagram) pela API de
+          Conversões, com e-mail, telefone e primeiro nome criptografados (hash), endereço IP e navegador,
+          para medir e otimizar nossos anúncios. As respostas abertas não são enviadas. Se você recusou as
+          métricas, esse envio não acontece. Evite inserir
           documentos, senhas, dados de saúde ou dados pessoais de terceiros nas respostas abertas.
         </p>
         <h2>Preferências de navegação</h2>

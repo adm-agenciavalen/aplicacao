@@ -1,6 +1,7 @@
 import { db, type RowDataPacket } from "./db.server";
 import { group, isStep, isUtmKey, route, stages } from "./catalog";
 import type { Lead } from "./crm-model";
+import type { UtmRow } from "./utm-report";
 
 type Json = string | number | boolean | null | Json[] | { [key: string]: Json };
 
@@ -157,4 +158,33 @@ export async function fetchMetrics(): Promise<Metrics> {
       })),
     ),
   };
+}
+
+/** One row per active application, without contact data: what the campaign report needs. */
+export async function fetchUtmRows(): Promise<UtmRow[]> {
+  const pool = await db();
+  const [rows] = await pool.query<RowDataPacket[]>(
+    `SELECT created, stage, status, furthest, sales_stage,
+       JSON_UNQUOTE(JSON_EXTRACT(payload, '$.service')) AS service,
+       JSON_EXTRACT(payload, '$.utm') AS utm
+     FROM applications WHERE archived_at IS NULL`,
+  );
+  return rows.map((r) => {
+    const raw = parsePayload(r["utm"]);
+    const utm: Record<string, string> = {};
+    if (raw && typeof raw === "object" && !Array.isArray(raw))
+      for (const [k, v] of Object.entries(raw))
+        if (isUtmKey(k) && typeof v === "string") utm[k] = v;
+    const service =
+      typeof r["service"] === "string" && r["service"] !== "null" ? r["service"] : null;
+    return {
+      created: iso(r["created"]) ?? "",
+      stage: text(r["stage"]),
+      status: text(r["status"]),
+      furthest: num(r["furthest"]),
+      service,
+      sales: text(r["sales_stage"]),
+      utm,
+    };
+  });
 }

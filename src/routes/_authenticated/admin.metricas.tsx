@@ -3,11 +3,15 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import type { CSSProperties } from "react";
 
 import { AdminError, AdminFrame, AdminNotFound, AdminPending } from "@/components/admin/AdminFrame";
-import { metricsQuery } from "@/lib/admin-queries";
+import { UtmReport } from "@/components/admin/UtmReport";
+import { metricsQuery, utmQuery } from "@/lib/admin-queries";
 import { stages } from "@/lib/catalog";
 
 export const Route = createFileRoute("/_authenticated/admin/metricas")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(metricsQuery),
+  loader: ({ context }) => {
+    void context.queryClient.prefetchQuery(utmQuery);
+    return context.queryClient.ensureQueryData(metricsQuery);
+  },
   head: () => ({
     meta: [
       { title: "Métricas do funil | Valen" },
@@ -38,7 +42,9 @@ const questions: Record<string, string> = {
   offer: "Oferta e preferência de pagamento",
 };
 const rate = (n: number, d: number) =>
-  d ? new Intl.NumberFormat("pt-BR", { style: "percent", maximumFractionDigits: 1 }).format(n / d) : "—";
+  d
+    ? new Intl.NumberFormat("pt-BR", { style: "percent", maximumFractionDigits: 1 }).format(n / d)
+    : "—";
 
 function Cards({ values }: { values: [string, string | number][] }) {
   return (
@@ -79,14 +85,22 @@ function MetricsPage() {
         <h1>
           Métricas do <em>funil.</em>
         </h1>
-        <button id="refresh" disabled={isFetching} onClick={() => void queryClient.invalidateQueries({ queryKey: metricsQuery.queryKey })}>
+        <button
+          id="refresh"
+          disabled={isFetching}
+          onClick={() => void queryClient.invalidateQueries({ queryKey: ["metrics"] })}
+        >
           Atualizar
         </button>
       </div>
       <p role="status" id="feedback">
         {isFetching
           ? "Carregando métricas…"
-          : "Atualizado às " + new Date(dataUpdatedAt).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}
+          : "Atualizado às " +
+            new Date(dataUpdatedAt).toLocaleTimeString("pt-BR", {
+              hour: "2-digit",
+              minute: "2-digit",
+            })}
       </p>
       <div id="report">
         <section>
@@ -101,11 +115,12 @@ function MetricsPage() {
             ]}
           />
         </section>
+        <UtmReport />
         <section>
           <h2>Da visita à aplicação</h2>
           <p>
-            Visitas à abertura com medição autorizada desde a ativação do painel. Recarregar a mesma jornada
-            conta uma vez.
+            Visitas à abertura com medição autorizada desde a ativação do painel. Recarregar a mesma
+            jornada conta uma vez.
           </p>
           <Cards
             values={[
@@ -118,8 +133,8 @@ function MetricsPage() {
         <section>
           <h2>Onde as pessoas param?</h2>
           <p>
-            Cada ponto mostra quantos cadastros chegaram à etapa. Quem avança também conta em todas as
-            anteriores.
+            Cada ponto mostra quantos cadastros chegaram à etapa. Quem avança também conta em todas
+            as anteriores.
           </p>
           <ol id="stageFunnel" aria-label="Cadastros por etapa">
             {stages.map((name, index) => (
@@ -134,8 +149,8 @@ function MetricsPage() {
           <details>
             <summary>Ver abandonos por pergunta</summary>
             <p>
-              Consideramos abandono quando uma jornada medida fica aberta por 24 horas desde a última
-              visualização. Se a pessoa avança ou conclui, o painel recalcula.
+              Consideramos abandono quando uma jornada medida fica aberta por 24 horas desde a
+              última visualização. Se a pessoa avança ou conclui, o painel recalcula.
             </p>
             <p id="insight">
               {max

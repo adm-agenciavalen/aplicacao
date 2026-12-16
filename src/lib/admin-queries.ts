@@ -1,6 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
 
-import { getMetrics, listLeads } from "./admin.functions";
+import { getMetrics, getUtmRows, listLeads } from "./admin.functions";
 import { getLandingAdmin, getLandingVideo } from "./landing.functions";
 
 export const leadsQuery = (original: boolean) =>
@@ -23,4 +23,9 @@ export const landingVideoQuery = queryOptions({
   queryKey: ["landing-video"],
   queryFn: () => getLandingVideo(),
   staleTime: 60_000,
+});
+
+export const utmQuery = queryOptions({
+  queryKey: ["metrics", "utm"],
+  queryFn: () => getUtmRows(),
 });

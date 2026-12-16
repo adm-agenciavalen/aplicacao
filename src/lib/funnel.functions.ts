@@ -10,6 +10,15 @@ const saveInput = z
     key: id,
     stage: z.string().max(20),
     data: z.record(z.string(), z.unknown()),
+    // Browser context for the Meta Conversions API; never stored.
+    meta: z
+      .object({
+        fbp: z.string().max(200).optional(),
+        fbc: z.string().max(500).optional(),
+        url: z.string().max(500).optional(),
+        consent: z.enum(["yes", "no", "unset"]),
+      })
+      .optional(),
   })
   .refine((v) => JSON.stringify(v).length <= 24000);
 
@@ -54,7 +63,29 @@ export const saveApplication = createServerFn({ method: "POST" })
       console.error("save_application failed", error);
       return failed();
     }
-    return result === "saved" ? { ok: true, status, message: "" } : failed();
+    if (result !== "saved") return failed();
+    // Lead when contact is first captured, CompleteRegistration when the application completes.
+    // Skipped when the visitor explicitly refused metrics.
+    if (data.meta && data.meta.consent !== "no") {
+      const name =
+        data.stage === "start" ? "Lead" : status === "concluída" ? "CompleteRegistration" : null;
+      if (name) {
+        const { sendCapiEvent } = await import("./meta-capi.server");
+        await sendCapiEvent({
+          name,
+          eventId: `${data.id}.${name === "Lead" ? "lead" : "complete"}`,
+          applicationId: data.id,
+          email: d.email,
+          phone: d.phone,
+          name_: d.name,
+          fbp: data.meta.fbp,
+          fbc: data.meta.fbc,
+          url: data.meta.url,
+          service: d.service,
+        });
+      }
+    }
+    return { ok: true, status, message: "" };
   });
 
 const viewInput = z.object({

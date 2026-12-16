@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
 import { requireAdmin } from "./auth.middleware";
-import { fetchLeads, fetchMetrics } from "./admin.server";
+import { fetchLeads, fetchMetrics, fetchUtmRows } from "./admin.server";
 import { salesStages, type Lead } from "./crm-model";
 import { db, type ResultSetHeader } from "./db.server";
 
@@ -27,6 +27,11 @@ export const getMetrics = createServerFn({ method: "GET" })
     email: context.admin.email,
     metrics: await fetchMetrics(),
   }));
+
+/** Campaign report rows (no contact data). */
+export const getUtmRows = createServerFn({ method: "GET" })
+  .middleware([requireAdmin])
+  .handler(async () => ({ rows: await fetchUtmRows() }));
 
 /** Moves a contact only if it is still in the stage the seller saw. */
 export const moveLead = createServerFn({ method: "POST" })
