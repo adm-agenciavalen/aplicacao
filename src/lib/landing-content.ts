@@ -45,7 +45,7 @@ export const landing = {
       {
         icon: "users",
         number: "+213 mil alunos",
-        label: "Alcançados ao longo da nossa trajetória no digital.",
+        label: "Clientes conquistados através de uma única metodologia.",
       },
       {
         icon: "trend",

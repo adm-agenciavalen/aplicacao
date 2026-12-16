@@ -2,10 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, CalendarDays, Check, TrendingUp, Users } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-import closingImage from "@/assets/valen-hero.webp.asset.json";
 import appImage from "@/assets/valen-app-entregaveis.png.asset.json";
 import digitalImage from "@/assets/valen-digital-entregaveis.png.asset.json";
-import structureImage from "@/assets/valen-lp-estrutura.webp.asset.json";
 import leavesImage from "@/assets/valen-lp-folhas.webp.asset.json";
 import logoImage from "@/assets/valen-lp-logo.webp.asset.json";
 import resultsImage from "@/assets/valen-lp-resultados.png.asset.json";
@@ -68,8 +66,7 @@ function Quote({ children }: { children: ReactNode }) {
 export function Landing({ videoId, gumletUrl = "" }: { videoId: string; gumletUrl?: string }) {
   const root = useRef<HTMLDivElement>(null);
   const [askConsent, setAskConsent] = useState(false);
-  const { hero, authority, awareness, story, solutions, benefits, proof, steps, closing, footer } =
-    landing;
+  const { hero, authority, story, solutions, proof, steps, footer } = landing;
   const hasProof = proof.testimonials.length > 0 || proof.cases.length > 0;
 
   useEffect(() => {
@@ -163,41 +160,6 @@ export function Landing({ videoId, gumletUrl = "" }: { videoId: string; gumletUr
           </div>
         </section>
 
-        <section className="dark awareness">
-          <div className="wrap split">
-            <div>
-              <h2 className="rv">
-                <Title parts={awareness.headline} />
-              </h2>
-              <p className="lead rv">{awareness.lead}</p>
-              <ul className="chips rv" aria-label="Etapas de um negócio digital">
-                {awareness.parts.map((part) => (
-                  <li key={part}>{part}</li>
-                ))}
-              </ul>
-              {awareness.text.map((text) => (
-                <p key={text} className="rv">
-                  {text}
-                </p>
-              ))}
-            </div>
-            <figure className="rv">
-              <img
-                src={structureImage.url}
-                alt="Pesquisa, produto, anúncios, página, aplicativo e vendas conectados em uma única estrutura"
-                width={1100}
-                height={1100}
-                loading="lazy"
-              />
-            </figure>
-          </div>
-          <div className="wrap">
-            <Quote>
-              {awareness.quote[0]} <em>{awareness.quote[1]}</em>
-            </Quote>
-          </div>
-        </section>
-
         <section className="story">
           <div className="wrap storygrid">
             <div className="storyhead">
@@ -226,6 +188,8 @@ export function Landing({ videoId, gumletUrl = "" }: { videoId: string; gumletUr
             </div>
           </div>
         </section>
+
+        <Testimonials />
 
         <section className="solutions">
           <div className="wrap">
@@ -271,28 +235,6 @@ export function Landing({ videoId, gumletUrl = "" }: { videoId: string; gumletUr
             ))}
           </div>
         </section>
-
-        <section className="dark benefits">
-          <div className="wrap">
-            <h2 className="rv">
-              <Title parts={benefits.headline} />
-            </h2>
-            <ol className="bento">
-              {benefits.items.map((item, index) => (
-                <li key={item.title} className="rv">
-                  <i>{two(index + 1)}</i>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                </li>
-              ))}
-            </ol>
-            <div className="center rv">
-              <Cta label={benefits.cta} place="beneficios" light />
-            </div>
-          </div>
-        </section>
-
-        <Testimonials />
 
         {hasProof ? (
           <section className="dark proof">
@@ -372,31 +314,6 @@ export function Landing({ videoId, gumletUrl = "" }: { videoId: string; gumletUr
             </ol>
             <div className="center rv">
               <Cta label={steps.cta} place="como_funciona" />
-            </div>
-          </div>
-        </section>
-
-        <section className="dark closing">
-          <img src={closingImage.url} alt="" width={1280} height={853} loading="lazy" />
-          <div className="wrap">
-            <div className="closingcol">
-              <h2 className="rv">
-                <Title parts={closing.headline} />
-              </h2>
-              <p className="maybe rv">
-                {closing.maybe.map((line) => (
-                  <span key={line}>{line}</span>
-                ))}
-              </p>
-              {closing.text.map((text) => (
-                <p key={text} className="rv">
-                  {text}
-                </p>
-              ))}
-              <div className="rv">
-                <Cta label={closing.cta} place="convite_final" light />
-                <p className="micro">{closing.micro}</p>
-              </div>
             </div>
           </div>
         </section>
