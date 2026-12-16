@@ -1,7 +1,7 @@
 import { db, type RowDataPacket } from "./db.server";
 
 const DONE = "concluída";
-const FINAL_STAGES = ["app", "digital", "proof", "offer"];
+const FINAL_STAGES = ["service", "app", "digital", "proof", "offer"];
 
 /**
  * Saves one funnel step. A finished or archived application is never overwritten, and only the

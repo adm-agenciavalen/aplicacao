@@ -13,6 +13,7 @@ import {
   goals,
   group,
   isStep,
+  legacyFinalSteps,
   isUtmKey,
   route,
   stages,
@@ -154,7 +155,12 @@ export function Funnel() {
           typeof o.id === "string" &&
           typeof o.key === "string"
         )
-          next = { d: { ...emptyData(), ...o.d }, step: o.step === "offer" || o.step === "proof" ? (o.d.service === "app" ? "app" : "digital") : o.step, id: o.id, key: o.key };
+          next = {
+            d: { ...emptyData(), ...o.d },
+            step: legacyFinalSteps.includes(o.step) ? "service" : o.step,
+            id: o.id,
+            key: o.key,
+          };
       }
       choice = localStorage.getItem(METRICS);
     } catch {
@@ -408,8 +414,8 @@ export function Funnel() {
           <div className="privacyline">
             <Icon name="lock" />
             <span>
-              Usamos seus dados para avaliar o projeto, entrar em contato e, de forma criptografada, medir
-              nossos anúncios na Meta.{" "}
+              Usamos seus dados para avaliar o projeto, entrar em contato e, de forma criptografada,
+              medir nossos anúncios na Meta.{" "}
               <button type="button" className="link" onClick={() => openModal("privacy")}>
                 Política de privacidade
               </button>
@@ -436,44 +442,49 @@ export function Funnel() {
           É exatamente para isso que a Valen existe: unir estratégia, tecnologia e execução para
           tirar seu projeto do papel.
         </p>
-            {goals
-              .filter(([g]) => d.goals.includes(g))
-              .map((g) => (
-                <p className="block" key={g[0]}>
-                  {g[2]}
-                </p>
-              ))}
-            {config.testimonials.length ? (
-              <>
-                <h2>Conheça quem já deu esse passo.</h2>
-                {config.testimonials.map((t) => (
-                  <blockquote key={t.author + t.text}>
-                    {t.text} — {t.author}
-                    {t.image ? (
-                      <img
-                        style={{ display: "block", maxWidth: "100%" }}
-                        src={t.image}
-                        alt="Depoimento autorizado"
-                        loading="lazy"
-                      />
-                    ) : null}
-                    {t.video ? (
-                      <video style={{ maxWidth: "100%" }} controls preload="none" src={t.video} />
-                    ) : null}
-                  </blockquote>
-                ))}
-              </>
-            ) : null}
+        {goals
+          .filter(([g]) => d.goals.includes(g))
+          .map((g) => (
+            <p className="block" key={g[0]}>
+              {g[2]}
+            </p>
+          ))}
+        {config.testimonials.length ? (
+          <>
+            <h2>Conheça quem já deu esse passo.</h2>
+            {config.testimonials.map((t) => (
+              <blockquote key={t.author + t.text}>
+                {t.text} — {t.author}
+                {t.image ? (
+                  <img
+                    style={{ display: "block", maxWidth: "100%" }}
+                    src={t.image}
+                    alt="Depoimento autorizado"
+                    loading="lazy"
+                  />
+                ) : null}
+                {t.video ? (
+                  <video style={{ maxWidth: "100%" }} controls preload="none" src={t.video} />
+                ) : null}
+              </blockquote>
+            ))}
+          </>
+        ) : null}
         <h2 className="subhead">
           Você deu um importante passo em direção à construção do seu negócio digital.
         </h2>
         <p>
-          Recebemos sua aplicação e agora nossa equipe irá analisar as informações que você
-          compartilhou conosco.
+          Recebemos sua aplicação
+          {d.service === "both"
+            ? " para as duas soluções"
+            : d.service === "app" || d.service === "digital"
+              ? ` para o ${config.products[d.service].name}`
+              : ""}{" "}
+          e nossa equipe já vai analisar as informações que você compartilhou conosco.
         </p>
         <p className="block">
-          Queremos compreender seu projeto, avaliar suas possibilidades e identificar como a VALEN
-          AGÊNCIA poderá contribuir para sua implementação.
+          Na conversa com a gente, você vai poder contar os detalhes da sua ideia, e nós vamos
+          mostrar como a VALEN AGÊNCIA pode transformá-la em um negócio digital estruturado.
         </p>
         <p>
           Nas próximas 24h nossa equipe entrará em contato com você pelo WhatsApp informado para
@@ -677,8 +688,8 @@ export function Funnel() {
           <div>
             <h2>Sobre a aplicação</h2>
             <p>
-              Você vai apresentar seu negócio e escolher uma solução para conversar com nossa equipe.
-              Use Voltar para rever suas respostas.
+              Você vai apresentar seu negócio e escolher uma solução para conversar com nossa
+              equipe. Use Voltar para rever suas respostas.
             </p>
             <p>Finalizar a aplicação solicita uma conversa com a equipe Valen.</p>
           </div>

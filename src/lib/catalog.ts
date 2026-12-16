@@ -218,16 +218,19 @@ export const allSteps = Object.keys(group) as Step[];
 export const isStep = (value: unknown): value is Step =>
   typeof value === "string" && (allSteps as string[]).includes(value);
 
-/** The screens a visitor goes through, which depend on the chosen solution. */
-export function route(service: string | null | undefined): Step[] {
-  const project: Step[] =
-    service === "both" ? ["app", "digital"] : [service === "digital" ? "digital" : "app"];
-  return ["start", "model", "ig", "experience", "goals", "service", ...project, "done"];
+/**
+ * The screens a visitor goes through. Choosing the solution completes the application; the old
+ * project questions (`app`, `digital`) stay only to read historical records and drafts.
+ */
+export function route(_service?: string | null): Step[] {
+  return ["start", "model", "ig", "experience", "goals", "service", "done"];
 }
 
-export const applicationStatus = (step: Step, service?: string) =>
-  step === "proof" || step === (service === "digital" || service === "both" ? "digital" : "app")
-    ? "concluída" : "em andamento";
+/** Legacy steps that came after the solution choice; drafts stopped there resume at `service`. */
+export const legacyFinalSteps: readonly Step[] = ["app", "digital", "proof", "offer"];
+
+export const applicationStatus = (step: Step, _service?: string) =>
+  step === "service" || legacyFinalSteps.includes(step) ? "concluída" : "em andamento";
 
 export const money = (n: number) =>
   n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -286,12 +289,16 @@ export function sanitize(data: Record<string, unknown>): Partial<FunnelData> {
   d.noInstagram = data["noInstagram"] === true;
   const rawGoals = data["goals"];
   d.goals = Array.isArray(rawGoals)
-    ? [...new Set(rawGoals.filter((x): x is string => typeof x === "string" && x.length < 80))].slice(0, 6)
+    ? [
+        ...new Set(rawGoals.filter((x): x is string => typeof x === "string" && x.length < 80)),
+      ].slice(0, 6)
     : [];
   const rawUtm = data["utm"];
   d.utm = Object.fromEntries(
     Object.entries(rawUtm && typeof rawUtm === "object" ? rawUtm : {})
-      .filter((entry): entry is [string, string] => utmKey.test(entry[0]) && typeof entry[1] === "string")
+      .filter(
+        (entry): entry is [string, string] => utmKey.test(entry[0]) && typeof entry[1] === "string",
+      )
       .map(([k, v]) => [k, v.slice(0, 180)]),
   );
   if (d.service === "app") delete d.digital;

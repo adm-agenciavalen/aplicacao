@@ -15,7 +15,7 @@
 - Commercial page copy, numbers and proof material live only in `src/lib/landing-content.ts`, styles in `src/styles/landing.css` (scope `.valen-lp`); settings the team edits in the panel (`/admin/pagina`) live in the `landing_settings` table, read through `src/lib/landing.server.ts`. Why: one place to edit content, and visitors still never query the database from the browser.
 - Page events go through `trackEvent` in `src/lib/analytics.ts`, which only fires after the visitor's consent (`valen_metrics`). Why: tracking must respect the privacy choice shared with the funnel.
 - The public page reads only the `video_url` key of `landing_settings` (`readVideoUrl`); any other setting must be read behind `requireAdmin`. Why: future internal settings must not become public automatically.
-- Funnel completion is determined by `applicationStatus` in the catalog; the last project answer completes the application before the combined `done` screen, and legacy `offer`/`proof` drafts resume at their last project answer. Why: browser, server and resumed applications follow the same completion boundary.
+- Funnel completion is determined by `applicationStatus` in the catalog; choosing the solution (`service`) completes the application and leads to the `done` screen. The old project questions (`app`, `digital`) and `offer`/`proof` are legacy: drafts stopped there resume at `service`. Why: browser, server and resumed applications follow the same completion boundary.
 
 - The testimonial carousel uses Embla for manual drag/touch navigation and Radix Dialog for accessible enlargement; its image manifest and copy live in landing-content.ts. Why: preserve screenshot proportions and avoid custom gesture and focus handling.
 
