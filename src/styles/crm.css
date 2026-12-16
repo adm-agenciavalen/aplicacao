@@ -1,0 +1,129 @@
+/* Ported from the original Valen site; scoped to .valen-crm so the funnel and the CRM keep their own element styles. */
+.valen-crm{min-height:100vh}
+.valen-crm dialog{margin:auto}
+.valen-crm a{text-decoration:underline}
+.valen-crm h3,.valen-crm th{font-weight:700}
+.valen-crm .signbox{max-width:420px;margin:8vh auto 0;display:grid;gap:12px}
+.valen-crm .signbox p{color:oklch(0.4692 0.0325 149.83)}
+.valen-crm .provider{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:44px;padding:0 12px;border-radius:9px;background:oklch(1.0000 0.0000 0.00);border:1px solid oklch(0.5660 0.0047 157.09);color:oklch(0.2393 0.0000 0.00);font:500 14px/20px system-ui,sans-serif}
+.valen-crm .provider svg{width:18px;height:18px}
+.valen-crm .provider:disabled{opacity:.6}
+.valen-crm .signout{background:oklch(0.9310 0.0153 123.05);color:oklch(0.3395 0.0483 151.40);padding:9px 14px;border-radius:9px}
+.valen-crm *{box-sizing:border-box}
+.valen-crm{background:oklch(0.9707 0.0080 114.22);color:oklch(0.2487 0.0246 158.93);font:16px/1.5 system-ui,sans-serif}
+.valen-crm header, .valen-crm main{padding-inline:clamp(16px,4vw,72px)}
+.valen-crm header{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid oklch(0.8876 0.0126 137.79)}
+.valen-crm header img{width:110px}
+.valen-crm header span, .valen-crm .eyebrow{font-size:.75rem;font-weight:650;letter-spacing:.12em;text-transform:uppercase;color:oklch(0.5075 0.0425 143.74)}
+.valen-crm main{padding-block:32px}
+.valen-crm h1, .valen-crm h2, .valen-crm h3, .valen-crm p{margin:0}
+.valen-crm h1, .valen-crm h2{font:normal clamp(36px,4vw,60px)/1.12 Georgia,serif;letter-spacing:-.04em}
+.valen-crm h1 em{color:oklch(0.5396 0.0715 140.13)}
+.valen-crm .intro, .valen-crm .tools, .valen-crm .end, .valen-crm .views, .valen-crm .dhead, .valen-crm .ctop{display:flex;align-items:center;gap:12px}
+.valen-crm .intro, .valen-crm .dhead, .valen-crm .ctop{justify-content:space-between}
+.valen-crm .intro{margin-bottom:24px}
+.valen-crm .views{gap:3px;padding:4px;background:oklch(0.9310 0.0153 123.05);border-radius:12px}
+.valen-crm button, .valen-crm a, .valen-crm select{font:inherit}
+.valen-crm button, .valen-crm select{cursor:pointer}
+.valen-crm button{color:inherit;border:0}
+.valen-crm .views button{background:transparent;padding:9px 15px;border-radius:9px}
+.valen-crm .views [aria-pressed=true], .valen-crm .wa{background:oklch(0.3441 0.0521 155.09);color:white}
+.valen-crm .tools{border-block:1px solid oklch(0.8850 0.0183 134.93);padding:15px 0;flex-wrap:wrap}
+.valen-crm .tools label, .valen-crm .move{font-size:.8rem;font-weight:600}
+.valen-crm .tools select, .valen-crm .move select{margin-top:3px;display:block;max-width:100%;border:1px solid oklch(0.8269 0.0268 141.75);border-radius:8px;padding:8px;background:oklch(1.0000 0.0000 0.00);color:oklch(0.3130 0.0401 152.17)}
+.valen-crm .end{margin-left:auto;color:oklch(0.4582 0.0339 148.06);font-size:.85rem}
+.valen-crm .end a, .valen-crm a{color:oklch(0.4320 0.0611 151.13)}
+.valen-crm #status:not(:empty){padding:12px 0}
+.valen-crm .board{display:grid;grid-template-columns:repeat(5,minmax(215px,1fr));gap:12px;overflow-x:auto;padding:22px 0;align-items:stretch}
+.valen-crm .lane{min-height:265px;background:oklch(0.9406 0.0127 126.38);border-radius:12px;padding:11px;border-top:3px solid var(--accent)}
+.valen-crm .lane.over{outline:2px dashed oklch(0.4819 0.0615 149.03);outline-offset:-3px}
+.valen-crm .lane h3{font-size:.93rem;display:flex;align-items:center;justify-content:space-between}
+.valen-crm .lane h3 span{font:normal .8rem system-ui;background:white;padding:1px 8px;border-radius:10px}
+.valen-crm .card{padding:14px;margin-top:12px;background:white;border:1px solid oklch(0.8896 0.0224 132.55);border-radius:11px;box-shadow:0 3px 10px oklch(0.3116 0.0496 141.38 / 0.035);cursor:grab}
+.valen-crm .card small{display:block;color:oklch(0.5283 0.0282 147.00)}
+.valen-crm .name{background:transparent;text-align:left;font-weight:650;padding:0;overflow-wrap:anywhere}
+.valen-crm .name:hover{text-decoration:underline}
+.valen-crm .tag{display:inline-block;background:oklch(0.9546 0.0143 128.63);color:oklch(0.4143 0.0482 148.71);border-radius:6px;font-size:.77rem;padding:3px 7px;margin:8px 0}
+.valen-crm .empty{margin:18px 0;color:oklch(0.5432 0.0290 139.82);font-size:.84rem}
+.valen-crm .sheet{overflow:auto;max-height:70vh;border:1px solid oklch(0.8686 0.0201 135.84);border-radius:10px;margin-top:21px;background:white}
+.valen-crm table{border-collapse:separate;border-spacing:0;font-size:.9rem;width:100%}
+.valen-crm th, .valen-crm td{border-right:1px solid oklch(0.9176 0.0148 132.48);border-bottom:1px solid oklch(0.9176 0.0148 132.48);padding:11px;text-align:left;white-space:nowrap}
+.valen-crm th{background:oklch(0.9241 0.0205 131.46);position:sticky;top:0}
+.valen-crm tr:nth-child(even){background:oklch(0.9792 0.0069 124.45)}
+.valen-crm dialog{width:min(560px,94vw);max-height:88vh;border:0;border-radius:18px;padding:26px;color:oklch(0.2487 0.0246 158.93)}
+.valen-crm dialog::backdrop{background:oklch(0.2487 0.0246 158.93 / 0.502)}
+.valen-crm .dhead button{background:oklch(0.9529 0.0114 128.59);border-radius:50%;width:34px;height:34px;font-size:23px}
+.valen-crm dialog h2{font-size:36px;margin:8px 0 18px;overflow-wrap:anywhere}
+.valen-crm .row{padding:10px 0;border-bottom:1px solid oklch(0.9247 0.0131 130.78)}
+.valen-crm .row strong{display:block;color:oklch(0.4785 0.0384 142.30);font-size:.8rem}
+.valen-crm .row div{white-space:pre-wrap;overflow-wrap:anywhere}
+.valen-crm .wa{display:inline-block;text-decoration:none;padding:10px 17px;border-radius:9px;margin:13px 0}
+.valen-crm .move{display:block;margin:10px 0}
+.valen-crm .move select{width:100%}
+.valen-crm dialog h3{font:normal 25px Georgia,serif;margin-top:20px}
+.valen-crm .notice{font-size:.9rem;color:oklch(0.4346 0.0988 35.18)}
+.valen-crm button:focus-visible, .valen-crm a:focus-visible, .valen-crm select:focus-visible{outline:3px solid oklch(0.6231 0.0653 139.14);outline-offset:2px}
+@media(max-width:680px){
+.valen-crm .intro{align-items:flex-start;flex-direction:column}
+.valen-crm .tools{gap:8px}
+.valen-crm .tools label{flex:1;min-width:130px}
+.valen-crm .tools select{width:100%;font-size:16px}
+.valen-crm .end{width:100%;margin:4px 0 0;justify-content:space-between}
+.valen-crm .board{grid-template-columns:repeat(5,minmax(240px,78vw));scroll-snap-type:x proximity}
+.valen-crm .lane{scroll-snap-align:start}
+.valen-crm dialog{padding:18px}
+}
+.valen-crm .card .name{display:block}
+.valen-crm .card .tag{max-width:100%}
+.valen-crm .registration{display:table;width:fit-content;font-size:.77rem;font-weight:600;border-radius:1em;padding:3px 10px;margin:6px 0}
+.valen-crm .registration.open{background:oklch(0.9367 0.0433 92.67);color:oklch(0.4394 0.0812 81.18)}
+.valen-crm .registration.complete{background:oklch(0.9237 0.0300 139.10);color:oklch(0.4096 0.0747 146.26)}
+.valen-crm .metriclink, .valen-crm #refresh{font:inherit;padding:9px 14px;border-radius:9px;background:oklch(0.9310 0.0153 123.05);color:oklch(0.3395 0.0483 151.40);text-decoration:none}
+.valen-crm #report section{margin:30px 0}
+.valen-crm #report section h2{font-size:clamp(26px,3vw,38px)}
+.valen-crm #report section>p{color:oklch(0.4692 0.0325 149.83);margin:8px 0}
+.valen-crm .numbers{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}
+.valen-crm .numbers article{background:oklch(1.0000 0.0000 0.00);border:1px solid oklch(0.8832 0.0206 138.44);border-radius:12px;padding:15px}
+.valen-crm .numbers strong{display:block;font:34px Georgia,serif}
+.valen-crm .numbers span{font-size:.85rem}
+.valen-crm .numbers article:last-child{background:oklch(0.9410 0.0233 131.15)}
+.valen-crm #insight{font-weight:650}
+.valen-crm #report .sheet{max-height:none}
+@media(max-width:430px){
+.valen-crm .views{flex-wrap:wrap}
+.valen-crm .numbers{grid-template-columns:1fr 1fr}
+}
+.valen-crm #stageFunnel{list-style:none;margin:20px 0;padding:clamp(12px,3vw,30px);background:oklch(0.9405 0.0176 131.88);border-radius:16px;max-width:850px}
+.valen-crm #stageFunnel li{position:relative;display:grid;grid-template-columns:minmax(70px,1fr) minmax(165px,1fr);align-items:center;min-height:52px;margin:0 0 2px;isolation:isolate}
+.valen-crm #stageFunnel li::before{content:"";position:absolute;inset:0 53% 0 0;background:oklch(0.4353 0.0606 152.72);clip-path:polygon(var(--inset) 0,calc(100% - var(--inset)) 0,calc(95% - var(--inset)) 100%,calc(var(--inset) + 5%) 100%);z-index:-1}
+.valen-crm #stageFunnel strong{justify-self:center;position:relative;left:-3%;background:oklch(0.9717 0.0110 123.46);color:oklch(0.3247 0.0463 153.87);border:2px solid oklch(0.7713 0.0655 132.39);min-width:30px;height:30px;border-radius:20px;text-align:center;padding:0 5px;font:650 15px/26px system-ui}
+.valen-crm #stageFunnel span{font-weight:600}
+.valen-crm #report details summary{cursor:pointer;color:oklch(0.4353 0.0606 152.72);font-weight:650}
+.valen-crm #report details p{margin:10px 0}
+.valen-crm .ig{margin-left:6px;background:oklch(0.9312 0.0188 130.19);color:oklch(0.3514 0.0531 153.98)}
+.valen-crm .remove{margin-top:18px;padding:8px 12px;border:1px solid oklch(0.7613 0.0414 37.52);border-radius:8px;background:white;color:oklch(0.4615 0.0883 36.46);font-size:.85rem}
+.valen-crm button.card{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.valen-crm button.card:active{cursor:grabbing}
+.valen-crm #selectionTools{margin-top:15px}
+.valen-crm #selectionTools button{border-radius:8px;padding:9px 14px;margin-right:8px}
+.valen-crm #apply, .valen-crm #choose{background:oklch(0.9292 0.0184 43.22);color:oklch(0.4210 0.0759 40.39)}
+.valen-crm #apply:disabled{opacity:.55}
+.valen-crm .sheet input[type=checkbox]{width:20px;height:20px;vertical-align:middle;accent-color:oklch(0.4879 0.0717 147.43)}
+.valen-crm #originalLink{margin-top:18px}
+.valen-crm .privacy{max-width:850px;margin:auto;padding-bottom:4rem}
+.valen-crm .privacy h1{font-size:clamp(36px,5vw,54px);margin:12px 0 20px}
+.valen-crm .privacy h2{font-size:28px;margin:28px 0 10px}
+.valen-crm .privacy p{line-height:1.65;margin:.8rem 0}
+.valen-crm .privacy a{overflow-wrap:anywhere}
+.valen-crm .hright{display:flex;align-items:center;gap:14px}
+.valen-crm .tools .end button{color:oklch(0.4329 0.0647 150.71);text-decoration:underline;background:none;padding:0}
+.valen-crm header img{flex:none}
+.valen-crm .pagebox{max-width:640px;display:grid;gap:14px}
+.valen-crm .pagebox form{display:grid;gap:8px;margin-top:8px}
+.valen-crm .pagebox label{font-weight:650;font-size:.9rem}
+.valen-crm .pagebox input{font:inherit;width:100%;padding:12px 14px;border-radius:9px;border:1px solid oklch(0.8632 0.0197 133.10);background:oklch(1.0000 0.0000 0.00)}
+.valen-crm .pageactions{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:6px}
+.valen-crm .pageactions button{background:oklch(0.3394 0.0468 154.87);color:oklch(1.0000 0.0000 0.00);padding:11px 20px;border-radius:9px;font-weight:650}
+.valen-crm .pageactions button:disabled{opacity:.65}
+.valen-crm .pagepreview{margin-top:10px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:oklch(0.2487 0.0246 158.93)}
+.valen-crm .pagepreview iframe{width:100%;height:100%;border:0;display:block}
