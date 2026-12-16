@@ -24,8 +24,8 @@ export const landing = {
   hero: {
     kicker: ["Estratégia", "Tecnologia", "Execução"],
     headline:
-      "Descubra como construir um negócio digital do zero, com produtos e estruturas prontas para atrair clientes e gerar vendas",
-    highlight: "todos os dias.",
+      "Seu negócio digital do zero com produtos e estruturas prontas para atrair clientes e vender todos os dias",
+    highlight: "em até 14 dias.",
     sub: "Da pesquisa de mercado à criação do produto, páginas, ofertas, criativos e funis de vendas: tenha uma estrutura digital desenvolvida estrategicamente para conquistar clientes e gerar faturamento em apenas 14 dias.",
     videoCover: ["Conheça a solução completa da Valen para o seu", "negócio digital."],
     cta: "Quero minha estrutura digital",
