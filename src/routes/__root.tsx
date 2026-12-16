@@ -11,6 +11,10 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { installMetaPixel } from "../lib/meta-pixel";
+
+// Listens before any page mounts, so the first consented PageView is not missed.
+if (typeof window !== "undefined") installMetaPixel();
 
 function NotFoundComponent() {
   return (
